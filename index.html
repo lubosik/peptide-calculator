@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Peptide reconstitution and dosage calculator for research use. Calculate concentration, injection volume, and syringe units.">
+    <title>Peptide Calculator | Vici Peptides</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <h1 class="hero-title">Peptide Calculator</h1>
+            <p class="hero-description">
+                This calculator helps researchers determine the correct reconstitution concentration and injection volumes for peptide preparations. 
+                All calculations are for <strong>research and educational purposes only</strong> and should not substitute professional medical advice. 
+                Always consult qualified professionals before handling or administering research compounds.
+            </p>
+        </header>
+
+        <!-- Calculator Card -->
+        <main class="calculator-card">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2 class="section-title">Enter Values</h2>
+                
+                <!-- Peptide Amount Input -->
+                <div class="input-group">
+                    <label for="peptide-amount" class="input-label">
+                        Peptide Amount (mg)
+                        <button class="info-icon" aria-label="Information about peptide amount" data-tooltip="peptide-amount">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M8 5V8M8 11H8.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </label>
+                    <div class="tooltip" id="tooltip-peptide-amount" role="tooltip">
+                        The total amount of lyophilized peptide powder in the vial (typically 1mg, 5mg, or 10mg). 
+                        This is the dry weight before reconstitution.
+                    </div>
+                    <input 
+                        type="number" 
+                        id="peptide-amount" 
+                        name="peptide-amount" 
+                        class="input-field" 
+                        placeholder="e.g., 5"
+                        min="0.1"
+                        max="100"
+                        step="0.1"
+                        inputmode="decimal"
+                    >
+                    <span class="input-unit">mg</span>
+                    <div class="input-warning" id="warning-peptide-amount"></div>
+                </div>
+
+                <!-- Diluent Volume Input -->
+                <div class="input-group">
+                    <label for="diluent-volume" class="input-label">
+                        Diluent Volume (mL)
+                        <button class="info-icon" aria-label="Information about diluent volume" data-tooltip="diluent-volume">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M8 5V8M8 11H8.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </label>
+                    <div class="tooltip" id="tooltip-diluent-volume" role="tooltip">
+                        The amount of bacteriostatic water or diluent used to dissolve the lyophilized peptide powder. 
+                        Commonly 1-5 mL depending on vial size. Use sterile bacteriostatic water for research preparations.
+                    </div>
+                    <input 
+                        type="number" 
+                        id="diluent-volume" 
+                        name="diluent-volume" 
+                        class="input-field" 
+                        placeholder="e.g., 2"
+                        min="0.1"
+                        max="10"
+                        step="0.1"
+                        inputmode="decimal"
+                    >
+                    <span class="input-unit">mL</span>
+                    <div class="input-warning" id="warning-diluent-volume"></div>
+                </div>
+
+                <!-- Desired Dose Input -->
+                <div class="input-group">
+                    <label for="desired-dose" class="input-label">
+                        Desired Dose (mcg)
+                        <button class="info-icon" aria-label="Information about desired dose" data-tooltip="desired-dose">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M8 5V8M8 11H8.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </label>
+                    <div class="tooltip" id="tooltip-desired-dose" role="tooltip">
+                        The amount of peptide you want to administer per injection in micrograms (mcg). 
+                        1 mg = 1000 mcg. Common research doses range from 100-500 mcg per injection.
+                    </div>
+                    <input 
+                        type="number" 
+                        id="desired-dose" 
+                        name="desired-dose" 
+                        class="input-field" 
+                        placeholder="e.g., 250"
+                        min="1"
+                        max="10000"
+                        step="1"
+                        inputmode="numeric"
+                    >
+                    <span class="input-unit">mcg</span>
+                    <div class="input-warning" id="warning-desired-dose"></div>
+                </div>
+
+                <!-- Reset Button -->
+                <button type="button" id="reset-button" class="reset-button">
+                    Reset Calculator
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <h2 class="section-title">Calculation Results</h2>
+                
+                <div class="results-grid">
+                    <!-- Concentration Result -->
+                    <div class="result-card">
+                        <div class="result-label">
+                            Total Concentration
+                            <button class="info-icon-small" aria-label="Information about concentration" data-tooltip="concentration">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M6 4V6M6 8H6.01" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="result-value" id="result-concentration">—</div>
+                        <div class="result-unit">mg/mL</div>
+                        <div class="tooltip" id="tooltip-concentration" role="tooltip">
+                            The concentration of peptide in the reconstituted solution. 
+                            Calculated as peptide amount divided by diluent volume.
+                        </div>
+                    </div>
+
+                    <!-- Concentration in mcg/mL -->
+                    <div class="result-card">
+                        <div class="result-label">
+                            Concentration
+                            <button class="info-icon-small" aria-label="Information about mcg/mL concentration" data-tooltip="concentration-mcg">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M6 4V6M6 8H6.01" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="result-value" id="result-concentration-mcg">—</div>
+                        <div class="result-unit">mcg/mL</div>
+                        <div class="tooltip" id="tooltip-concentration-mcg" role="tooltip">
+                            The concentration in micrograms per milliliter. 
+                            Used for precise dosing calculations.
+                        </div>
+                    </div>
+
+                    <!-- Micrograms per 0.1 mL -->
+                    <div class="result-card">
+                        <div class="result-label">
+                            Per 0.1 mL
+                            <button class="info-icon-small" aria-label="Information about 0.1mL dose" data-tooltip="per-01ml">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M6 4V6M6 8H6.01" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="result-value" id="result-per-01ml">—</div>
+                        <div class="result-unit">mcg</div>
+                        <div class="tooltip" id="tooltip-per-01ml" role="tooltip">
+                            The amount of peptide in 0.1 mL of solution. 
+                            This equals 10 units on a U-100 insulin syringe.
+                        </div>
+                    </div>
+
+                    <!-- Injection Volume -->
+                    <div class="result-card">
+                        <div class="result-label">
+                            Injection Volume
+                            <button class="info-icon-small" aria-label="Information about injection volume" data-tooltip="injection-volume">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M6 4V6M6 8H6.01" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="result-value" id="result-injection-volume">—</div>
+                        <div class="result-unit">mL</div>
+                        <div class="tooltip" id="tooltip-injection-volume" role="tooltip">
+                            The volume of reconstituted solution needed to administer your desired dose.
+                        </div>
+                    </div>
+
+                    <!-- Syringe Units -->
+                    <div class="result-card">
+                        <div class="result-label">
+                            Syringe Units
+                            <button class="info-icon-small" aria-label="Information about syringe units" data-tooltip="syringe-units">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M6 4V6M6 8H6.01" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="result-value" id="result-syringe-units">—</div>
+                        <div class="result-unit">units</div>
+                        <div class="tooltip" id="tooltip-syringe-units" role="tooltip">
+                            The number of units to draw on a U-100 insulin syringe. 
+                            1 mL = 100 units on a standard U-100 syringe.
+                        </div>
+                    </div>
+
+                    <!-- Total Doses -->
+                    <div class="result-card">
+                        <div class="result-label">
+                            Total Doses
+                            <button class="info-icon-small" aria-label="Information about total doses" data-tooltip="total-doses">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1"/>
+                                    <path d="M6 4V6M6 8H6.01" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="result-value" id="result-total-doses">—</div>
+                        <div class="result-unit">doses</div>
+                        <div class="tooltip" id="tooltip-total-doses" role="tooltip">
+                            The total number of doses available from this vial at your desired dose per injection.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explanatory Text -->
+                <div class="explanation-text" id="explanation-text">
+                    <p>Enter values above to see calculation results and dosing instructions.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Disclaimer Section -->
+        <footer class="disclaimer-section">
+            <p class="disclaimer-text">
+                <strong>Disclaimer:</strong> This calculator is provided for research and educational purposes only. 
+                It is not intended for diagnostic or therapeutic use. Always consult qualified professionals before handling 
+                or administering research compounds. The calculations are based on standard pharmaceutical formulas and 
+                should be verified by a qualified researcher or clinician. Vici Peptides assumes no liability for the 
+                use or misuse of this calculator or the information it provides.
+            </p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
